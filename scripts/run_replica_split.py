@@ -62,6 +62,12 @@ def _build_meta(queue_dir, config, args):
         "use_xvector": "auto",
         "edit_seed": 20260414,
         "idle_timeout_sec": args.idle_timeout,
+        "gpu_util_gate": {
+            "enabled": True,
+            "min_utilization_pct": float(args.gpu_util_min),
+            "window_sec": float(args.gpu_util_window),
+            "sample_interval_sec": 2.0,
+        },
         "heartbeat_timeout_sec": 300,
         "heartbeat_interval_sec": 2,
         "startup_timeout_sec": args.startup_timeout,
@@ -358,6 +364,8 @@ def main(argv=None):
         child.add_argument("--queue-dir")
         child.add_argument("--config", type=Path)
         child.add_argument("--idle-timeout", type=float, default=1800.0)
+        child.add_argument("--gpu-util-min", type=float, default=50.0)
+        child.add_argument("--gpu-util-window", type=float, default=120.0)
         child.add_argument("--startup-timeout", type=float, default=900.0)
         child.add_argument("--request-timeout", type=float, default=780.0)
         if name == "smoke":

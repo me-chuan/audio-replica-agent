@@ -58,7 +58,22 @@ def main(argv=None):
     dots_src = meta.get("dots_src")
     if dots_src:
         sys.path.insert(0, str(dots_src))
-    log(f"worker starting token={token} host={socket.gethostname()} pid={os.getpid()}")
+    repo_root = str(Path(__file__).resolve().parents[1])
+    if repo_root not in sys.path:
+        sys.path.insert(0, repo_root)
+    from audio_replica.gpu_gate import UtilizationGate
+
+    gate_cfg = meta.get("gpu_util_gate") if isinstance(meta.get("gpu_util_gate"), dict) else {}
+    util_gate = UtilizationGate(
+        enabled=bool(gate_cfg.get("enabled", True)),
+        min_utilization_pct=float(gate_cfg.get("min_utilization_pct", 50.0)),
+        window_sec=float(gate_cfg.get("window_sec", 120.0)),
+    )
+    gate_sample_interval = float(gate_cfg.get("sample_interval_sec", 2.0))
+    log(
+        f"worker starting token={token} host={socket.gethostname()} pid={os.getpid()} "
+        f"gpu_util_gate=enabled:{util_gate.enabled},min:{util_gate.min_utilization_pct}%,window:{util_gate.window_sec}s"
+    )
 
     try:
         import torch
@@ -95,6 +110,7 @@ def main(argv=None):
         "loaded": {},
         "current_request": None,
         "last_task_summary": None,
+        "gpu_util_gate": util_gate.snapshot(),
         "started_at": time.time(),
     }
     state_lock = threading.Lock()
@@ -122,6 +138,19 @@ def main(argv=None):
             except Exception:
                 return None
         return None
+
+    stop_gate_sampler = threading.Event()
+
+    def gate_sample_loop():
+        while not stop_gate_sampler.is_set():
+            now = time.time()
+            util_gate.observe(gpu_util(), now)
+            with state_lock:
+                state["gpu_util_gate"] = util_gate.snapshot(now)
+            stop_gate_sampler.wait(gate_sample_interval)
+
+    gate_thread = threading.Thread(target=gate_sample_loop, daemon=True)
+    gate_thread.start()
 
     models = {}
 
@@ -250,6 +279,7 @@ def main(argv=None):
     reason = "idle_timeout"
     processed = 0
     exit_error = None
+    gate_detail = None
     while True:
         if (queue_dir / f"stop-{token}").exists():
             reason = "stop_requested"
@@ -259,7 +289,20 @@ def main(argv=None):
             key=lambda path: path.stat().st_mtime if path.exists() else 0,
         )
         if not requests:
-            if idle_timeout > 0 and time.time() - last_activity > idle_timeout:
+            now = time.time()
+            idle_sec = now - last_activity
+            if util_gate.should_stop(now=now, idle_sec=idle_sec):
+                reason = "gpu_util_gate"
+                gate_detail = util_gate.snapshot(now)
+                gate_detail["idle_sec"] = round(idle_sec, 3)
+                log(
+                    "GPU utilization gate triggered: "
+                    f"rolling_avg_pct={gate_detail.get('rolling_avg_pct')} "
+                    f"< min={util_gate.min_utilization_pct}% after idle={idle_sec:.1f}s "
+                    f"(window={util_gate.window_sec}s); stopping worker"
+                )
+                break
+            if idle_timeout > 0 and idle_sec > idle_timeout:
                 reason = "idle_timeout"
                 break
             time.sleep(0.2)
@@ -369,6 +412,9 @@ def main(argv=None):
             state["last_task_summary"] = summary
         last_activity = time.time()
 
+    stop_gate_sampler.set()
+    gate_thread.join(timeout=2)
+    final_gate = gate_detail or util_gate.snapshot()
     _atomic_json(
         queue_dir / "stopped.json",
         {
@@ -377,10 +423,14 @@ def main(argv=None):
             "processed": processed,
             "error": exit_error,
             "loaded": state.get("loaded", {}),
+            "gpu_util_gate": final_gate,
             "finished_at": time.time(),
         },
     )
-    log(f"worker exiting token={token} reason={reason} processed={processed}")
+    log(
+        f"worker exiting token={token} reason={reason} processed={processed} "
+        f"gpu_util_gate={final_gate}"
+    )
     stop_heartbeat.set()
     return 0
 

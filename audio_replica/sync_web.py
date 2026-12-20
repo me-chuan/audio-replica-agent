@@ -231,13 +231,24 @@ def render_case(case, row, result, trace, links):
     def dump(value):
         return value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
     qualified = bool(result.get("selected_qualified", result.get("best_id")))
+    candidates = {candidate["id"]: candidate for candidate in result["candidates"]}
+    def candidate_status(candidate):
+        if candidate.get("valid"):
+            return "硬门禁通过"
+        failures = (candidate.get("hard_gates") or {}).get("failures") or []
+        if "action_error" in failures:
+            return "动作执行失败"
+        if not candidate.get("wav"):
+            return "无音频"
+        return "硬门禁未通过"
     labels = {"original": "原音", "dry": "初版干声", "baseline": "初版混音", "selected": "自动选中" if qualified else "仅供试听"}
     for candidate in result["candidates"][1:]:
         name = candidate["id"]
         voices = candidate["recipe"].get("voices", [])
         source = "VoiceDesign" if any(isinstance(voice, dict) and voice.get("kind") == "voice_design" for voice in voices) else "外部音色"
-        labels[name] = f"{name} · {source}混音"
-        labels[name + "_dry"] = f"{name} · {source}干声"
+        status = candidate_status(candidate)
+        labels[name] = f"{name} · {source}混音 · {status}"
+        labels[name + "_dry"] = f"{name} · {source}干声 · {status}"
     def link_label(name):
         return labels.get(name, "修订 " + name[4:] if name.startswith("rev_") else name)
     comparison_parts = []
@@ -245,15 +256,36 @@ def render_case(case, row, result, trace, links):
         style = "variant new" if name == "selected" and qualified else "variant"
         audio = f'<div class="{style}"><b>{escape(link_label(name))}</b><audio controls preload="none" src="{escape(url)}"></audio></div>'
         comparison_parts.append(audio)
+    missing_audio = []
+    for candidate in result["candidates"]:
+        name = candidate.get("id")
+        if not name or name in links or name in ("original", "dry", "selected"):
+            continue
+        status = candidate_status(candidate)
+        issues = _public(", ".join(candidate.get("issues") or [])) or "无音频"
+        missing_audio.append((name, status, issues))
+        comparison_parts.append(
+            f'<div class="variant"><b>{escape(name)} · {escape(status)}（无音频）</b>'
+            f'<div class="meta">{escape(issues)}</div></div>'
+        )
     comparison_html = '<div class="comparison">' + "".join(comparison_parts) + '</div>'
-    audio_md = " | ".join(f"[{escape(link_label(name))}]({url})" for name, url in links.items())
+    audio_md_items = [f"[{escape(link_label(name))}]({url})" for name, url in links.items()]
+    for name, status, issues in missing_audio:
+        audio_md_items.append(
+            f"**{escape(name + ' · ' + status + '（无音频）', quote=False)}**："
+            + escape(issues, quote=False).replace("|", "\\|")
+        )
+    audio_md = " | ".join(audio_md_items)
     candidate_html_parts, candidate_md_parts = [], []
-    candidates = {candidate["id"]: candidate for candidate in result["candidates"]}
     target = target_metrics(result)
     for candidate in candidates.values():
         review = candidate.get("review") or {}
         accept = review.get("accept", "") if isinstance(review, dict) else ""
         status = "接受" if accept else "拒绝"
+        if candidate.get("valid"):
+            status += " · 硬门禁通过"
+        elif candidate.get("wav"):
+            status += " · 硬门禁未通过"
         parent = candidate["parent"] or "起点"
         issues = _public(", ".join(candidate["issues"])) or "通过"
         recipe = candidate["recipe"]

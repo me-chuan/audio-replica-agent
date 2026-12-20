@@ -225,3 +225,10 @@ vc logs --task <task-id> --lines 80
 - 已感知且可编辑：speaker_count/gender（reselect/add/remove/voice_design）、pitch band（Dots edit pitch/voice）、speech_rate（turn rate / Dots edit rate，短句常为 null）、SNR（set_audio/背景）、RIR 的 rt60/c50（select_rir 离散选择）、背景类别/music/noise/speech_music_events（select_background 受目录和 singing 策略约束）、silence pause（Dots edit pause + 新的 derived 指标）。
 - 已感知但只能间接或暂不能直接编辑：DNSMOS 四项与 far_field（只能通过 device/SNR/RIR/背景间接影响，且策略上不追 DNSMOS）；speaker_volume（无直接响度/LUFS 控制，仅 turn gain_db 影响相对音量）；overlap_ratio / speaker_change / speaker_change_count（仅能通过 start_sec/turn 结构间接影响）；房间/身体细粒度 tail 与 device 类型（无 device 标签本身）；external_noise_type/noise_composition 的细粒度混合（只能选现有资产/类别）；asr_transcript 与 word_count/filler/repetition/punctuation/language 等文本派生项（真实运行硬保留词序，不能改词）。
 - 编辑能力尚未被感知或仅粗粒度感知：Dots TTS Edit 的 `emotion`（完全无感知）；`pitch` 半音编辑（只有 low/mid/high，无连续 Hz/半音验证）；`rate`（短句 WPM 为 null，无逐词时间戳）；`pause`（仅有 VAD silence_segments 聚合，无逐词停顿位置）；`gain_db`（无绝对 LUFS）；`start_sec`/turn 对齐（无逐 turn/逐词时间戳）；VoiceDesign `instruct` 的 accent/age/style/emotion（SURE 无这些标签）；`edit_audio source=mix` 的局部编辑保持度与 xvector/音色相似度（无 speaker similarity 指标）。
+
+
+## 14. GPU 利用率门控与逐轮修订展示（2026-12-20）
+
+- 新增 `audio_replica/gpu_gate.py` 的 `UtilizationGate` 和 worker 后台采样：GPU worker 每 2 秒采样 `torch.cuda.utilization`，保存滚动窗口平均值；连续空闲满 `window_sec`（默认 120s）且滚动平均利用率低于 `min_utilization_pct`（默认 50%）时，worker 在请求之间优雅退出，`stopped.json.reason="gpu_util_gate"`，不打断正在执行的推理请求。`run_replica_split.py` 新增 `--gpu-util-min`、`--gpu-util-window` 并将配置写入队列 `meta.json`；快照记录在 `heartbeat.json`、`stopped.json` 和 `worker.log`。新增 `tests/test_gpu_gate.py`。
+- `sync_web` 的逐轮音频区给每个 revision 标明“硬门禁通过/硬门禁未通过/动作执行失败”，无音频的 action_error 候选显示占位说明；所有已有音频的 revision（无论是否通过硬门禁）都放入网页对比区，便于试听编辑改进。
+- 2026-12-20 收到管理员低利用率警告后已立即停止 `replica-gpu-4434623c59` 并确认无遗留 GPU 任务/进程。修复了提示词中“非硬停顿软门禁阻止接受有效候选”和“Reasoner/Planner 误以为可改词序/修剪 RIR 尾音”的问题；该修复已提交 GitHub main（`9200fe3`）。`v4-split` 已发布到 18080 与 GitHub Pages，其中 01/03 通过硬门禁，02/04 明确标为试听候选。

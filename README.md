@@ -65,6 +65,8 @@ python scripts/run_replica_split.py run --run runs/<run> --review-name v3-split 
 
 The worker queue, `replica_config.split.json`, `real_batch.log`, `worker.log`, `tasks.jsonl` and smoke summary live under `<run>/<review-name>.gpu/`. The split config sets `tts.command` / `edit.command` to `python -m audio_replica.gpu_client --queue <queue> --op tts|edit`; `real_batch` snapshots the resolved split config into the review directory. Check `vc list` before submitting and use a new review name for every run.
 
+GPU utilization gate: `gpu_inference_worker` samples `torch.cuda.utilization` every 2s and stops gracefully with `stopped.json.reason="gpu_util_gate"` when the worker has been idle for a full `window_sec` and the rolling average utilization is below `min_utilization_pct` (defaults: 50% and 120s). Configure with `--gpu-util-min 50 --gpu-util-window 120`; active requests are not interrupted. The gate snapshot is recorded in `heartbeat.json`, `stopped.json` and `worker.log`.
+
 ## 18080 listening page and Markdown report
 
 After a successful `real_batch` run with a positive revision budget, the four demo cases (`urgent2024-01`…`04` mapped to file IDs 394, 645, 669, 280) are published to the existing listening page. This includes named reviews. Use `--skip-publish` for private experiments. Zero-budget checks stay local. The published material includes original and synthesized audio, text, SURE measurements, hard gates, speaker-source diagnostics, planner actions, executed operations, asset hashes and model decisions. Unqualified previews carry an explicit status. Only use the shared demo for these cases.
