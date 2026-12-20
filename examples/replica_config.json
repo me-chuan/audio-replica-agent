@@ -1,0 +1,108 @@
+{
+  "schema_version": "audio-replica-v2/v1",
+  "device_presets": [
+    "clean",
+    "meeting-mic",
+    "phone",
+    "bluetooth-headset",
+    "phone-heavy",
+    "bluetooth-heavy"
+  ],
+  "external_voices": [
+    {
+      "id": "voice-01",
+      "wav": "/srv/voices/voice-01.wav",
+      "transcript": "Example voice reference transcript.",
+      "gender": "female",
+      "tags": {
+        "speaker": {
+          "profiles": [
+            {
+              "speaker_id": "voice-01",
+              "gender": "female",
+              "pitch": "medium",
+              "speech_rate": {
+                "value": 170,
+                "band": "medium"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "rirs": [
+    {
+      "id": "studio",
+      "path": "/srv/rirs/studio.wav",
+      "rt60_sec": 0.25,
+      "c50_db": 18.0
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "music/example",
+      "path": "/srv/backgrounds/cafe.wav",
+      "category": "music",
+      "low_interference": false
+    },
+    {
+      "id": "singing/low-example",
+      "path": "/srv/backgrounds/singing-low.wav",
+      "category": "singing",
+      "low_interference": true
+    }
+  ],
+  "backgrounds_root": null,
+  "background_categories": [
+    "animal",
+    "channel_environment",
+    "formless",
+    "mechanical",
+    "music",
+    "nature",
+    "singing"
+  ],
+  "low_interference_singing": [
+    "singing/low-example"
+  ],
+  "tts": {
+    "model": "/srv/models/dots.tts-base",
+    "dots_tts_src": "/srv/dots-tts/src",
+    "python": "/srv/dots-tts/.venv-k100/bin/python",
+    "precision": "bfloat16",
+    "num_steps": 10
+  },
+  "edit": {
+    "model": "/srv/models/dots.tts.edit",
+    "dots_tts_src": "/srv/dots-tts/src",
+    "python": "/srv/dots-tts/.venv-k100/bin/python",
+    "precision": "bfloat16",
+    "num_steps": 10
+  },
+  "voice_design": {
+    "enabled": true,
+    "root": "/srv/qwen3-tts",
+    "model": "/srv/qwen3-tts/models/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "command": [
+      "/srv/qwen3-tts/run.sh"
+    ],
+    "runtime_python": "/srv/qwen3-tts/.venv-k100/bin/python",
+    "language": "Auto"
+  },
+  "dry_tagging": {
+    "enabled": true,
+    "groups": [
+      "speaker"
+    ]
+  },
+  "limits": {
+    "max_operations": 8,
+    "max_speakers": 8,
+    "max_turns": 64
+  },
+  "max_revisions": 5,
+  "max_probes": 0,
+  "max_consecutive_rejects": null,
+  "claude": {}
+}

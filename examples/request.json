@@ -1,0 +1,55 @@
+{
+  "text": "Welcome to the evening news.",
+  "mode": "instance",
+  "target_tags": {
+    "speaker": {
+      "speaker_count": 1,
+      "profiles": [
+        {
+          "speaker_id": "speaker_1",
+          "gender": "female",
+          "pitch": "medium",
+          "speech_rate": {
+            "value": 168,
+            "band": "medium"
+          }
+        }
+      ]
+    },
+    "basic_acoustic": {
+      "duration_sec": 2.4
+    },
+    "audio_quality": {
+      "snr_db": 26.0
+    },
+    "room_acoustic": {
+      "c50_db": 10.0
+    },
+    "sound_field_scene": {
+      "music_present": false,
+      "speech_music_events": [
+        "speech"
+      ]
+    }
+  },
+  "recipe": {
+    "voices": [
+      0
+    ],
+    "turns": [
+      {
+        "text": "Welcome to the evening news.",
+        "speaker": 0,
+        "start_sec": 0.0,
+        "gain_db": 0.0,
+        "rate": 1.0,
+        "pause_sec": 0.2
+      }
+    ],
+    "rir": null,
+    "background": null,
+    "snr_db": 24.0,
+    "device": "clean",
+    "snr_offset_db": 0.0
+  }
+}

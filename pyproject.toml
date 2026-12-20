@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audio-replica-agent"
+version = "0.1.0"
+description = "Reference-guided voice and audio replica pipeline with hard-gated revision control."
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+audio-replica = "audio_replica.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["audio_replica*"]

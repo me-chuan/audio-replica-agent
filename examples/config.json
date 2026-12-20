@@ -1,0 +1,82 @@
+{
+  "pool": [
+    {
+      "id": "voice-01",
+      "wav": "/srv/voices/voice-01.wav",
+      "tags": {
+        "speaker": {
+          "profiles": [
+            {
+              "gender": "female",
+              "pitch": "medium",
+              "speech_rate": {
+                "value": 170,
+                "band": "medium"
+              }
+            }
+          ]
+        },
+        "audio_quality": {
+          "snr_db": 28.0
+        }
+      },
+      "transcript": "Example voice reference transcript."
+    }
+  ],
+  "rir_paths": [
+    "/srv/rirs/studio.wav"
+  ],
+  "backgrounds": [
+    {
+      "path": "/srv/backgrounds/cafe.wav",
+      "category": "cafe"
+    }
+  ],
+  "tts_command": [
+    "python3",
+    "-m",
+    "audio_replica.dots_bridge",
+    "tts",
+    "/srv/models/dots.tts-base"
+  ],
+  "edit_command": [
+    "python3",
+    "-m",
+    "audio_replica.dots_bridge",
+    "edit",
+    "/srv/models/dots.tts.edit"
+  ],
+  "synth_repo": "/srv/tts-asr-data-agent",
+  "device_presets": [
+    "clean",
+    "meeting-mic",
+    "phone"
+  ],
+  "deepseek_url": "https://api.deepseek.com/chat/completions",
+  "model": "deepseek-chat",
+  "tagger_command": [
+    "bash",
+    "/srv/tts-asr-data-agent/scripts/wrappers/vc_sure_tagger.sh"
+  ],
+  "dry_tagging": {
+    "enabled": false,
+    "groups": [
+      "speaker"
+    ]
+  },
+  "limits": {
+    "max_operations": 8,
+    "max_speakers": 8,
+    "max_turns": 64
+  },
+  "voice_design": {
+    "enabled": true,
+    "root": "/srv/qwen3-tts",
+    "model": "/srv/qwen3-tts/models/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "command": [
+      "/srv/qwen3-tts/run.sh"
+    ],
+    "runtime_python": "/srv/qwen3-tts/.venv-k100/bin/python",
+    "language": "Auto"
+  }
+}

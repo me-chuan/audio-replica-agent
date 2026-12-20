@@ -1,0 +1,48 @@
+{
+  "urgent2024-01": [
+    {"action":"edit","base_id":"baseline","reason":"外部男声，替换带演唱的背景，选短尾房间。","operations":[
+      {"type":"select_background","category":"music","low_interference":true},
+      {"type":"select_rir","rir":"RWCP_type1_rir_circle_ane_imp220"}
+    ]},
+    {"action":"edit","base_id":"baseline","reason":"同一房间和纯音乐，改用设计男声。","operations":[
+      {"type":"voice_design","language":"English","seed":42,"instruct":"An adult man reading clear English in a low, resonant, natural speaking voice. Steady, fluent narration at a brisk pace, with light phrasing and crisp consonants."},
+      {"type":"select_background","category":"music","low_interference":true},
+      {"type":"select_rir","rir":"RWCP_type1_rir_circle_ane_imp220"}
+    ]}
+  ],
+  "urgent2024-02": [
+    {"action":"edit","base_id":"baseline","reason":"按 yeah yeah 的接话位置拆成两轮，分别合成外部男声和女声，保留自然停顿。","operations":[
+      {"type":"add_speaker","voice_id":"whApt-7kXIM"},
+      {"type":"arrange_turns","split_turns":[{"index":0,"at_word":12,"speaker":1,"pause_sec":0.16}]},
+      {"type":"select_background","background":null},
+      {"type":"select_rir","rir":"RWCP_type1_rir_circle_ane_imp220"}
+    ]},
+    {"action":"edit","base_id":"baseline","reason":"同一对白分界，分别设计低音男声和中音女声，直接混合两段。","operations":[
+      {"type":"voice_design","language":"English","seed":43,"instruct":"An adult man speaking English in a deep, warm lower register, conversational and reflective, with natural emphasis on never stop trying. Moderate pace."},
+      {"type":"add_speaker","language":"English","seed":1043,"instruct":"An adult woman with a clearly feminine, bright mid-register English voice. Warm, encouraging interview host, measured pace, conversational hesitations and a gentle smile."},
+      {"type":"arrange_turns","split_turns":[{"index":0,"at_word":12,"speaker":1,"pause_sec":0.16}]},
+      {"type":"select_background","background":null},
+      {"type":"select_rir","rir":"RWCP_type1_rir_circle_ane_imp220"}
+    ]}
+  ],
+  "urgent2024-03": [
+    {"action":"edit","base_id":"baseline","reason":"保留外部男声，切换短尾房间，按剩余时长调速。","operations":[
+      {"type":"select_rir","rir":"RWCP_type1_rir_circle_ane_imp220"}
+    ]},
+    {"action":"edit","base_id":"baseline","reason":"同一短尾房间，设计快速口语男声。","operations":[
+      {"type":"voice_design","language":"English","seed":44,"instruct":"A low-pitched adult male American English voice speaking quickly and casually, telling an anecdote in one fluent breath, about 210 words per minute. Clear but spontaneous, with natural fillers."},
+      {"type":"select_rir","rir":"RWCP_type1_rir_circle_ane_imp220"}
+    ]}
+  ],
+  "urgent2024-04": [
+    {"action":"edit","base_id":"baseline","reason":"外部女声，两次问句之间停顿 1.6 秒。","operations":[
+      {"type":"arrange_turns","split_turns":[{"index":0,"at_word":4,"speaker":0,"pause_sec":1.6}]},
+      {"type":"set_audio","snr_offset_db":3}
+    ]},
+    {"action":"edit","base_id":"baseline","reason":"保留同一问句停顿，设计低音女声。","operations":[
+      {"type":"voice_design","language":"English","seed":45,"instruct":"A mature woman speaking English with a distinctly feminine low, warm voice. She is surprised and puzzled, speaking very slowly, stretching the vowels and pausing naturally between phrases."},
+      {"type":"arrange_turns","split_turns":[{"index":0,"at_word":4,"speaker":0,"pause_sec":1.6}]},
+      {"type":"set_audio","snr_offset_db":3}
+    ]}
+  ]
+}
