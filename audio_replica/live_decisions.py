@@ -361,7 +361,7 @@ class ClaudeDeepSeek:
                     "If the baseline is invalid or fails a hard gate, do not accept it. "
                     "Use the duration ratio optimization score (closer to 1 is better); never chase or optimize low DNSMOS scores. "
                     "Use speaker_source diagnostics to tell whether a speaker issue comes from TTS dry audio or the background. "
-                    "soft_gates.pause is a non-hard diagnostic derived from silence_segments (leading/trailing/internal pauses); it does not override validity, but prefer candidates that pass it and continue revision when it fails and can be improved. "
+                    "soft_gates.pause is a non-hard diagnostic derived from silence_segments; it does not override validity and must NEVER block accepting a valid hard-gate-passing baseline. Do not reject solely because pause_gate fails. "
                     "Return strict JSON with exactly boolean accept, boolean stop, and nonempty string reason."
                 )
             return (
@@ -370,7 +370,9 @@ class ClaudeDeepSeek:
                 "Set stop true when further revision is not useful, and never chase or optimize low DNSMOS scores. "
                 "Optimize duration ratio toward 1 and prefer preserving speaker count/intelligibility over SNR. "
                 "Use speaker_source diagnostics to attribute speaker problems to TTS or background. "
-                "soft_gates.pause is a non-hard diagnostic derived from silence_segments (leading/trailing/internal pauses); it does not override validity, but prefer candidates that pass it and continue revision when it fails and can be improved. "
+                "soft_gates.pause is a non-hard diagnostic derived from silence_segments; it does not override validity and must NEVER by itself prevent accepting a valid candidate that passes all hard gates. "
+                "Accept a valid candidate that passes all hard gates and is the best so far whenever its duration ratio is reasonably close to 1 (for example 0.95-1.05) or no clearly actionable high-impact hard-gate fix remains; trailing silence from an RIR tail is not actionable and must not block acceptance. "
+                "Never reject a valid hard-gate-passing candidate solely because soft_gates.pause fails. "
                 "Return strict JSON with exactly boolean accept, boolean stop, and nonempty string reason."
             )
         if role == "reasoner":
@@ -378,7 +380,10 @@ class ClaudeDeepSeek:
                 "Reasoner: diagnose mismatches using only the supplied allowlisted metrics, hard_gates, optimization score, speaker_source diagnostics and bounded recipe. "
                 "Explain whether speaker count/gender problems originate in TTS dry audio or background per speaker_source, and whether duration ratio should move toward 1. "
                 "A hard_gates failure named dry_precheck means the dry TTS dialogue already failed the target speaker_count/gender composition before RIR/background/device processing, so fix voices, turns, turn-level edits or reassign speaker slots instead of changing chain parameters. "
-                "soft_gates.pause is a non-hard pause diagnostic over silence_segments preprocessed into leading_silence_sec, trailing_silence_sec, internal_silence_sec and max_internal_pause_sec; explain leading/trailing/internal pause mismatches and recommend Dots TTS Edit pause controls (turn.edit pause:N:ins|red:level) rather than trailing turn.pause_sec padding. "
+                "The original transcript word sequence is immutable: never suggest adding, removing, replacing, or reordering words to change duration or pauses; adjust turn rate, Dots TTS Edit pause controls, or turn layout instead. "
+                "soft_gates.pause is a non-hard pause diagnostic over silence_segments preprocessed into leading_silence_sec, trailing_silence_sec, internal_silence_sec and max_internal_pause_sec; explain actionable internal pause mismatches and recommend Dots TTS Edit pause controls (turn.edit pause:N:ins|red:level) rather than trailing turn.pause_sec padding. "
+                "Dots TTS Edit pause controls only insert/reduce pauses between words (1..word_count-1) and cannot create leading or trailing silence; leading silence can use first-turn start_sec, and trailing silence is affected by the RIR tail and must not be padded with final-turn pause_sec. "
+                "Do not over-fix a non-hard pause mismatch once hard gates pass and duration ratio is acceptable. "
                 "Singing background is allowed only if target labels explicitly contain singing; otherwise only music/ambient is allowed. "
                 "Return strict JSON with exactly one string key diagnosis. Never chase or optimize low DNSMOS scores."
             )
@@ -411,8 +416,10 @@ class ClaudeDeepSeek:
             "Speaker selection order: prefer external catalog voices FIRST via reselect_speaker/add_speaker with voice_id or voice_index from capabilities.voices; only when no external voice fits or for an explicit comparison use VoiceDesign (voice_design/add_speaker with instruct), and only when capabilities.voice_design.available is true. "
             "For multi-speaker recipes use per-turn edit instructions (the turn edit field via arrange_turns/update_turns or add_speaker turns); global edit_audio is forbidden for dialogue. "
             "For edit_audio.instruction or turn.edit ONLY use a control string like rate:1.08 (0.55-1.95, 2 decimals, excluding 1), pitch:-5 (semitones ±5/7/9), emotion:calm, or pause:4:ins:2 (after word 4, ins/red, level 1-3; word position must be 1..word_count-1 of that turn). The executor inserts local text. Never supply transcripts, prose instructions or raw markup. "
-            "Use Dots TTS Edit (turn.edit via arrange_turns/update_turns for dialogue, or global edit_audio only for single-speaker) to actually insert/reduce pauses or change rate/pitch/emotion; do not use trailing turn.pause_sec to pad duration. "
-            "soft_gates.pause is a non-hard diagnostic over leading_silence_sec, trailing_silence_sec, internal_silence_sec and max_internal_pause_sec; if it fails, fix pause placement with valid Dots TTS Edit pause controls (and rate/turn layout as needed) while keeping the duration hard gate. "
+            "Use Dots TTS Edit (turn.edit via arrange_turns/update_turns for dialogue, or global edit_audio only for single-speaker) to actually insert/reduce internal pauses or change rate/pitch/emotion; do not use trailing turn.pause_sec to pad duration. "
+            "The transcript word sequence is immutable: NEVER add, remove, reorder, or replace words in turn text to change duration; every turn text change must preserve the exact original transcript word sequence. To lengthen audio, lower turn rate and use valid Dots TTS Edit internal pause controls, not new text. "
+            "Dots TTS Edit pause controls only work between words (1..word_count-1) and cannot create leading/trailing silence; leading silence can use first-turn start_sec, and trailing silence is affected by the RIR tail and is not actionable with final-turn pause_sec. "
+            "soft_gates.pause is a non-hard diagnostic over leading_silence_sec, trailing_silence_sec, internal_silence_sec and max_internal_pause_sec; if it fails, only fix actionable internal pauses with valid Dots TTS Edit pause controls (and rate/turn layout as needed) while keeping hard gates and duration ratio as the priority. Do not chase trailing RIR tail or over-fix pause_gate. "
             "When planning duration or edit targets, account for the RIR tail: compute the dry target as the final target duration minus the current RIR tail (reverb tail from the active RIR; use capabilities.rirs rt60_sec and observed mix-minus-dry duration), and aim dry audio at that dry target before convolution instead of the final target duration directly. "
             "All actions are validated and executed by a deterministic executor; do not output file paths, transcripts, shell commands, or extra keys. "
             "Candidate hard gates are enforced by code: exact speaker_count and per-speaker gender composition plus duration ratio 0.85-1.15; missing labels fail. "
