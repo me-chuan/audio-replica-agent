@@ -19,18 +19,18 @@ GPU worker 共处理 12 次 TTS 和 11 次 Dots TTS Edit，全部成功；生成
 
 听检建议：01 重点听转写与房间感；02 重点听男女声轮次和停顿；03 重点听干声/混响；04 仅作为问题样例试听，不能视为合格复原。
 
-## urgent2024-01 · 自动检查通过 · 待听检：rev_2 · 外部音色混音
+## urgent2024-01 · 自动检查通过 · 待听检：rev_2 · 外部音色混音 · 硬门禁通过
 
 初版音色 vYprUrW8qG0 · 种子 42 · 初版 RIR Room070-00073.wav · 初版背景 music-jamendo-0140.wav
 
 合成文本：These take the shape of a long round arch, with its path high above, and its two ends apparently beyond the horizon.
 
-[原音](media/replica/real-20261218-182535/v4-split/urgent2024-01/original.wav) | [初版干声](media/replica/real-20261218-182535/v4-split/urgent2024-01/dry.wav) | [初版混音](media/replica/real-20261218-182535/v4-split/urgent2024-01/baseline.wav) | [rev_1 · 外部音色干声](media/replica/real-20261218-182535/v4-split/urgent2024-01/rev_1_dry.wav) | [rev_1 · 外部音色混音](media/replica/real-20261218-182535/v4-split/urgent2024-01/rev_1.wav) | [rev_2 · 外部音色干声](media/replica/real-20261218-182535/v4-split/urgent2024-01/rev_2_dry.wav) | [rev_2 · 外部音色混音](media/replica/real-20261218-182535/v4-split/urgent2024-01/rev_2.wav) | [rev_3 · 外部音色干声](media/replica/real-20261218-182535/v4-split/urgent2024-01/rev_3_dry.wav) | [rev_3 · 外部音色混音](media/replica/real-20261218-182535/v4-split/urgent2024-01/rev_3.wav) | [rev_4 · 外部音色干声](media/replica/real-20261218-182535/v4-split/urgent2024-01/rev_4_dry.wav) | [rev_4 · 外部音色混音](media/replica/real-20261218-182535/v4-split/urgent2024-01/rev_4.wav) | [自动选中](media/replica/real-20261218-182535/v4-split/urgent2024-01/selected.wav)
+[原音](media/replica/real-20261218-182535/v4-split/urgent2024-01/original.wav) | [初版干声](media/replica/real-20261218-182535/v4-split/urgent2024-01/dry.wav) | [初版混音](media/replica/real-20261218-182535/v4-split/urgent2024-01/baseline.wav) | [rev_1 · 外部音色干声 · 硬门禁未通过](media/replica/real-20261218-182535/v4-split/urgent2024-01/rev_1_dry.wav) | [rev_1 · 外部音色混音 · 硬门禁未通过](media/replica/real-20261218-182535/v4-split/urgent2024-01/rev_1.wav) | [rev_2 · 外部音色干声 · 硬门禁通过](media/replica/real-20261218-182535/v4-split/urgent2024-01/rev_2_dry.wav) | [rev_2 · 外部音色混音 · 硬门禁通过](media/replica/real-20261218-182535/v4-split/urgent2024-01/rev_2.wav) | [rev_3 · 外部音色干声 · 硬门禁未通过](media/replica/real-20261218-182535/v4-split/urgent2024-01/rev_3_dry.wav) | [rev_3 · 外部音色混音 · 硬门禁未通过](media/replica/real-20261218-182535/v4-split/urgent2024-01/rev_3.wav) | [rev_4 · 外部音色干声 · 硬门禁通过](media/replica/real-20261218-182535/v4-split/urgent2024-01/rev_4_dry.wav) | [rev_4 · 外部音色混音 · 硬门禁通过](media/replica/real-20261218-182535/v4-split/urgent2024-01/rev_4.wav) | [自动选中](media/replica/real-20261218-182535/v4-split/urgent2024-01/selected.wav)
 
 ### 实际配方与校验
 
 - 初版：clean，Scaper 设置 -2.475 dB；实测 SNR 与目标相差 2.751 dB。
-  起点 → baseline · 拒绝 · 校验：transcript_mismatch, hard_gate:speaker_count_mismatch, hard_gate:missing_gender · 音色：vYprUrW8qG0 · RIR：Room070-00073 · 背景：singing/music-jamendo-0140
+  起点 → baseline · 拒绝 · 硬门禁未通过 · 校验：transcript_mismatch, hard_gate:speaker_count_mismatch, hard_gate:missing_gender · 音色：vYprUrW8qG0 · RIR：Room070-00073 · 背景：singing/music-jamendo-0140
 
   ```json
 {
@@ -355,7 +355,7 @@ GPU worker 共处理 12 次 TTS 和 11 次 Dots TTS Edit，全部成功；生成
 }
   ```
 - rev_1：更换背景、调设备或信噪比、重排对白与停顿（说话人 1：22 词，1.3 倍速，停顿 0 秒，Dots 编辑 pause:8:ins:3），停顿软门禁未通过（trailing_silence_mismatch, internal_silence_mismatch），干声 5.55 秒，房间尾音 1.00 秒，成片时长为原音的 97.7%。设备 clean → clean，Scaper 设置 -4.975 dB（-2.500 dB）；实测 SNR 与目标的差距 2.751 → 1.178 dB。
-  baseline → rev_1 · 拒绝 · 校验：transcript_mismatch · 音色：vYprUrW8qG0 · RIR：Room070-00073 · 背景：music/music-rfm-0013
+  baseline → rev_1 · 拒绝 · 硬门禁未通过 · 校验：transcript_mismatch · 音色：vYprUrW8qG0 · RIR：Room070-00073 · 背景：music/music-rfm-0013
 
   ```json
 {
@@ -947,7 +947,7 @@ GPU worker 共处理 12 次 TTS 和 11 次 Dots TTS Edit，全部成功；生成
 }
   ```
 - rev_2：重选音色、重排对白与停顿、切换房间、Dots 编辑（说话人 1：22 词，1.04 倍速，停顿 0 秒，Dots 编辑 pause:8:ins:3），停顿软门禁未通过（leading_silence_mismatch, trailing_silence_mismatch, internal_silence_mismatch），干声 6.88 秒，房间尾音 0.10 秒，成片时长为原音的 104.2%。设备 clean → clean，Scaper 设置 -4.975 dB（+0.000 dB）；实测 SNR 与目标的差距 1.178 → 1.327 dB。
-  rev_1 → rev_2 · 接受 · 校验：通过 · 音色：xbbAjVECoRU · RIR：RWCP_type1_rir_circle_ane_imp220 · 背景：music/music-rfm-0013
+  rev_1 → rev_2 · 接受 · 硬门禁通过 · 校验：通过 · 音色：xbbAjVECoRU · RIR：RWCP_type1_rir_circle_ane_imp220 · 背景：music/music-rfm-0013
 
   ```json
 {
@@ -1619,7 +1619,7 @@ GPU worker 共处理 12 次 TTS 和 11 次 Dots TTS Edit，全部成功；生成
 }
   ```
 - rev_3：切换房间、调设备或信噪比、重排对白与停顿（说话人 1：22 词，1.18 倍速，停顿 0 秒，Dots 编辑 pause:8:ins:3），停顿软门禁通过，干声 6.54 秒，房间尾音 1.00 秒，成片时长为原音的 112.6%。设备 clean → clean，Scaper 设置 -6.275 dB（-1.300 dB）；实测 SNR 与目标的差距 1.327 → 1.021 dB。
-  rev_2 → rev_3 · 拒绝 · 校验：transcript_mismatch · 音色：xbbAjVECoRU · RIR：Room070-00073 · 背景：music/music-rfm-0013
+  rev_2 → rev_3 · 拒绝 · 硬门禁未通过 · 校验：transcript_mismatch · 音色：xbbAjVECoRU · RIR：Room070-00073 · 背景：music/music-rfm-0013
 
   ```json
 {
@@ -2196,7 +2196,7 @@ GPU worker 共处理 12 次 TTS 和 11 次 Dots TTS Edit，全部成功；生成
 }
   ```
 - rev_4：重排对白与停顿（说话人 1：22 词，1.04 倍速，停顿 0 秒，Dots 编辑 pitch:-5），停顿软门禁未通过（trailing_silence_mismatch, internal_silence_mismatch），干声 6.19 秒，房间尾音 0.10 秒，成片时长为原音的 93.9%。设备 clean → clean，Scaper 设置 -4.975 dB（+0.000 dB）；实测 SNR 与目标的差距 1.327 → 0.779 dB。
-  rev_2 → rev_4 · 拒绝 · 校验：通过 · 音色：xbbAjVECoRU · RIR：RWCP_type1_rir_circle_ane_imp220 · 背景：music/music-rfm-0013
+  rev_2 → rev_4 · 拒绝 · 硬门禁通过 · 校验：通过 · 音色：xbbAjVECoRU · RIR：RWCP_type1_rir_circle_ane_imp220 · 背景：music/music-rfm-0013
 
   ```json
 {
@@ -2772,18 +2772,18 @@ GPU worker 共处理 12 次 TTS 和 11 次 Dots TTS Edit，全部成功；生成
 
 停止原因：decide_error:ValueError
 
-## urgent2024-02 · 硬门槛通过 · 评审保留意见 · 试听候选：rev_2 · 外部音色混音
+## urgent2024-02 · 硬门槛通过 · 评审保留意见 · 试听候选：rev_2 · 外部音色混音 · 硬门禁通过
 
 初版音色 EHOolNBKItY · 种子 43 · 初版 RIR Room176-00097.wav · 初版背景 noise-free-sound-0145.wav
 
 合成文本：The little we can do to change but never stop trying it yeah yeah that's great words uh to never stop trying Mike.
 
-[原音](media/replica/real-20261218-182535/v4-split/urgent2024-02/original.wav) | [初版干声](media/replica/real-20261218-182535/v4-split/urgent2024-02/dry.wav) | [初版混音](media/replica/real-20261218-182535/v4-split/urgent2024-02/baseline.wav) | [rev_1 · 外部音色干声](media/replica/real-20261218-182535/v4-split/urgent2024-02/rev_1_dry.wav) | [rev_1 · 外部音色混音](media/replica/real-20261218-182535/v4-split/urgent2024-02/rev_1.wav) | [rev_2 · 外部音色干声](media/replica/real-20261218-182535/v4-split/urgent2024-02/rev_2_dry.wav) | [rev_2 · 外部音色混音](media/replica/real-20261218-182535/v4-split/urgent2024-02/rev_2.wav) | [rev_3 · 外部音色干声](media/replica/real-20261218-182535/v4-split/urgent2024-02/rev_3_dry.wav) | [rev_3 · 外部音色混音](media/replica/real-20261218-182535/v4-split/urgent2024-02/rev_3.wav) | [rev_5 · 外部音色干声](media/replica/real-20261218-182535/v4-split/urgent2024-02/rev_5_dry.wav) | [rev_5 · 外部音色混音](media/replica/real-20261218-182535/v4-split/urgent2024-02/rev_5.wav) | [仅供试听](media/replica/real-20261218-182535/v4-split/urgent2024-02/selected.wav)
+[原音](media/replica/real-20261218-182535/v4-split/urgent2024-02/original.wav) | [初版干声](media/replica/real-20261218-182535/v4-split/urgent2024-02/dry.wav) | [初版混音](media/replica/real-20261218-182535/v4-split/urgent2024-02/baseline.wav) | [rev_1 · 外部音色干声 · 硬门禁通过](media/replica/real-20261218-182535/v4-split/urgent2024-02/rev_1_dry.wav) | [rev_1 · 外部音色混音 · 硬门禁通过](media/replica/real-20261218-182535/v4-split/urgent2024-02/rev_1.wav) | [rev_2 · 外部音色干声 · 硬门禁通过](media/replica/real-20261218-182535/v4-split/urgent2024-02/rev_2_dry.wav) | [rev_2 · 外部音色混音 · 硬门禁通过](media/replica/real-20261218-182535/v4-split/urgent2024-02/rev_2.wav) | [rev_3 · 外部音色干声 · 硬门禁未通过](media/replica/real-20261218-182535/v4-split/urgent2024-02/rev_3_dry.wav) | [rev_3 · 外部音色混音 · 硬门禁未通过](media/replica/real-20261218-182535/v4-split/urgent2024-02/rev_3.wav) | [rev_5 · 外部音色干声 · 硬门禁未通过](media/replica/real-20261218-182535/v4-split/urgent2024-02/rev_5_dry.wav) | [rev_5 · 外部音色混音 · 硬门禁未通过](media/replica/real-20261218-182535/v4-split/urgent2024-02/rev_5.wav) | [仅供试听](media/replica/real-20261218-182535/v4-split/urgent2024-02/selected.wav) | **rev_4 · 动作执行失败（无音频）**：action_error:ValueError:operations must preserve the original transcript word sequence; use reassign_to instead of dropping turns
 
 ### 实际配方与校验
 
 - 初版：clean，Scaper 设置 15.830 dB；实测 SNR 与目标相差 4.106 dB。
-  起点 → baseline · 拒绝 · 校验：hard_gate:speaker_count_mismatch, hard_gate:gender_composition_mismatch, hard_gate:duration_ratio_out_of_range · 音色：EHOolNBKItY · RIR：Room176-00097 · 背景：formless/noise-free-sound-0145
+  起点 → baseline · 拒绝 · 硬门禁未通过 · 校验：hard_gate:speaker_count_mismatch, hard_gate:gender_composition_mismatch, hard_gate:duration_ratio_out_of_range · 音色：EHOolNBKItY · RIR：Room176-00097 · 背景：formless/noise-free-sound-0145
 
   ```json
 {
@@ -3108,7 +3108,7 @@ GPU worker 共处理 12 次 TTS 和 11 次 Dots TTS Edit，全部成功；生成
 }
   ```
 - rev_1：增加说话人、重排对白与停顿、重排对白与停顿（说话人 1：12 词，1 倍速，停顿 0 秒，Dots 编辑 pause:4:red:3 → 说话人 2：11 词，1 倍速，停顿 0 秒，Dots 编辑 pause:4:red:3），停顿软门禁未通过（trailing_silence_mismatch），干声 8.32 秒，房间尾音 1.00 秒，成片时长为原音的 89.3%。设备 clean → clean，Scaper 设置 15.830 dB（+0.000 dB）；实测 SNR 与目标的差距 4.106 → 0.123 dB。
-  baseline → rev_1 · 拒绝 · 校验：通过 · 音色：EHOolNBKItY + whApt-7kXIM · RIR：Room176-00097 · 背景：formless/noise-free-sound-0145
+  baseline → rev_1 · 拒绝 · 硬门禁通过 · 校验：通过 · 音色：EHOolNBKItY + whApt-7kXIM · RIR：Room176-00097 · 背景：formless/noise-free-sound-0145
 
   ```json
 {
@@ -3778,7 +3778,7 @@ GPU worker 共处理 12 次 TTS 和 11 次 Dots TTS Edit，全部成功；生成
 }
   ```
 - rev_2：重排对白与停顿（说话人 1：12 词，0.82 倍速，停顿 0 秒，Dots 编辑 pause:4:red:3 → 说话人 2：11 词，0.82 倍速，停顿 0 秒，Dots 编辑 pause:4:red:3），停顿软门禁未通过（trailing_silence_mismatch, internal_silence_mismatch, max_internal_pause_mismatch），干声 10.15 秒，房间尾音 1.00 秒，成片时长为原音的 106.8%。设备 clean → clean，Scaper 设置 15.830 dB（+0.000 dB）；实测 SNR 与目标的差距 0.123 → 1.281 dB。
-  rev_1 → rev_2 · 拒绝 · 校验：通过 · 音色：EHOolNBKItY + whApt-7kXIM · RIR：Room176-00097 · 背景：formless/noise-free-sound-0145
+  rev_1 → rev_2 · 拒绝 · 硬门禁通过 · 校验：通过 · 音色：EHOolNBKItY + whApt-7kXIM · RIR：Room176-00097 · 背景：formless/noise-free-sound-0145
 
   ```json
 {
@@ -4369,7 +4369,7 @@ GPU worker 共处理 12 次 TTS 和 11 次 Dots TTS Edit，全部成功；生成
 }
   ```
 - rev_3：重排对白与停顿、重排对白与停顿、重排对白与停顿（说话人 1：4 词，0.75 倍速，停顿 0.1 秒 → 说话人 1：8 词，0.75 倍速，停顿 0 秒，Dots 编辑 pause:4:red:3 → 说话人 2：4 词，0.75 倍速，停顿 0.1 秒 → 说话人 2：7 词，0.75 倍速，停顿 0 秒，Dots 编辑 pause:4:red:3），停顿软门禁未通过（leading_silence_mismatch, trailing_silence_mismatch, internal_silence_mismatch），干声 14.07 秒，房间尾音 1.00 秒，成片时长为原音的 144.3%。设备 clean → clean，Scaper 设置 15.830 dB（+0.000 dB）；实测 SNR 与目标的差距 1.281 → 5.102 dB。
-  rev_2 → rev_3 · 拒绝 · 校验：hard_gate:duration_ratio_out_of_range · 音色：EHOolNBKItY + whApt-7kXIM · RIR：Room176-00097 · 背景：formless/noise-free-sound-0145
+  rev_2 → rev_3 · 拒绝 · 硬门禁未通过 · 校验：hard_gate:duration_ratio_out_of_range · 音色：EHOolNBKItY + whApt-7kXIM · RIR：Room176-00097 · 背景：formless/noise-free-sound-0145
 
   ```json
 {
@@ -5312,7 +5312,7 @@ GPU worker 共处理 12 次 TTS 和 11 次 Dots TTS Edit，全部成功；生成
 }
   ```
 - rev_5：重排对白与停顿（说话人 1：4 词，0.75 倍速，停顿 0.1 秒 → 说话人 1：8 词，0.75 倍速，停顿 0 秒 → 说话人 2：4 词，0.75 倍速，停顿 0.1 秒 → 说话人 2：7 词，0.75 倍速，停顿 0 秒），停顿软门禁未通过（leading_silence_mismatch, trailing_silence_mismatch, internal_silence_mismatch, max_internal_pause_mismatch），干声 16.20 秒，房间尾音 1.00 秒，成片时长为原音的 164.7%。设备 clean → clean，Scaper 设置 15.830 dB（+0.000 dB）；实测 SNR 与目标的差距 — → 5.313 dB。
-  rev_4 → rev_5 · 拒绝 · 校验：hard_gate:duration_ratio_out_of_range · 音色：EHOolNBKItY + whApt-7kXIM · RIR：Room176-00097 · 背景：formless/noise-free-sound-0145
+  rev_4 → rev_5 · 拒绝 · 硬门禁未通过 · 校验：hard_gate:duration_ratio_out_of_range · 音色：EHOolNBKItY + whApt-7kXIM · RIR：Room176-00097 · 背景：formless/noise-free-sound-0145
 
   ```json
 {
@@ -5982,18 +5982,18 @@ GPU worker 共处理 12 次 TTS 和 11 次 Dots TTS Edit，全部成功；生成
 
 停止原因：max_revisions
 
-## urgent2024-03 · 自动检查通过 · 待听检：rev_2 · 外部音色混音
+## urgent2024-03 · 自动检查通过 · 待听检：rev_2 · 外部音色混音 · 硬门禁通过
 
 初版音色 B-0yS3O9xOy · 种子 44 · 初版 RIR Room191-00091.wav · 初版背景 noise-free-sound-0110.wav
 
 合成文本：Or two and he you know did whatever like science thing that he did and he's like this is like being a wide receiver and.
 
-[原音](media/replica/real-20261218-182535/v4-split/urgent2024-03/original.wav) | [初版干声](media/replica/real-20261218-182535/v4-split/urgent2024-03/dry.wav) | [初版混音](media/replica/real-20261218-182535/v4-split/urgent2024-03/baseline.wav) | [rev_1 · 外部音色干声](media/replica/real-20261218-182535/v4-split/urgent2024-03/rev_1_dry.wav) | [rev_1 · 外部音色混音](media/replica/real-20261218-182535/v4-split/urgent2024-03/rev_1.wav) | [rev_2 · 外部音色干声](media/replica/real-20261218-182535/v4-split/urgent2024-03/rev_2_dry.wav) | [rev_2 · 外部音色混音](media/replica/real-20261218-182535/v4-split/urgent2024-03/rev_2.wav) | [自动选中](media/replica/real-20261218-182535/v4-split/urgent2024-03/selected.wav)
+[原音](media/replica/real-20261218-182535/v4-split/urgent2024-03/original.wav) | [初版干声](media/replica/real-20261218-182535/v4-split/urgent2024-03/dry.wav) | [初版混音](media/replica/real-20261218-182535/v4-split/urgent2024-03/baseline.wav) | [rev_1 · 外部音色干声 · 硬门禁通过](media/replica/real-20261218-182535/v4-split/urgent2024-03/rev_1_dry.wav) | [rev_1 · 外部音色混音 · 硬门禁通过](media/replica/real-20261218-182535/v4-split/urgent2024-03/rev_1.wav) | [rev_2 · 外部音色干声 · 硬门禁通过](media/replica/real-20261218-182535/v4-split/urgent2024-03/rev_2_dry.wav) | [rev_2 · 外部音色混音 · 硬门禁通过](media/replica/real-20261218-182535/v4-split/urgent2024-03/rev_2.wav) | [自动选中](media/replica/real-20261218-182535/v4-split/urgent2024-03/selected.wav)
 
 ### 实际配方与校验
 
 - 初版：clean，Scaper 设置 35.403 dB；实测 SNR 与目标相差 2.326 dB。
-  起点 → baseline · 拒绝 · 校验：通过 · 音色：B-0yS3O9xOy · RIR：Room191-00091 · 背景：formless/noise-free-sound-0110
+  起点 → baseline · 拒绝 · 硬门禁通过 · 校验：通过 · 音色：B-0yS3O9xOy · RIR：Room191-00091 · 背景：formless/noise-free-sound-0110
 
   ```json
 {
@@ -6301,7 +6301,7 @@ GPU worker 共处理 12 次 TTS 和 11 次 Dots TTS Edit，全部成功；生成
 }
   ```
 - rev_1：重排对白与停顿（说话人 1：25 词，1 倍速，停顿 0 秒，Dots 编辑 pause:24:red:3），停顿软门禁未通过（trailing_silence_mismatch），干声 5.76 秒，房间尾音 1.00 秒，成片时长为原音的 103.7%。设备 clean → clean，Scaper 设置 35.403 dB（+0.000 dB）；实测 SNR 与目标的差距 2.326 → 8.811 dB。
-  baseline → rev_1 · 接受 · 校验：通过 · 音色：B-0yS3O9xOy · RIR：Room191-00091 · 背景：formless/noise-free-sound-0110
+  baseline → rev_1 · 接受 · 硬门禁通过 · 校验：通过 · 音色：B-0yS3O9xOy · RIR：Room191-00091 · 背景：formless/noise-free-sound-0110
 
   ```json
 {
@@ -6773,7 +6773,7 @@ GPU worker 共处理 12 次 TTS 和 11 次 Dots TTS Edit，全部成功；生成
 }
   ```
 - rev_2：更换背景（说话人 1：25 词，1 倍速，停顿 0 秒，Dots 编辑 pause:24:red:3），停顿软门禁未通过（trailing_silence_mismatch），干声 5.76 秒，房间尾音 1.00 秒，成片时长为原音的 103.7%。设备 clean → clean，Scaper 设置 35.403 dB（+0.000 dB）；实测 SNR 与目标的差距 8.811 → 1.732 dB。
-  rev_1 → rev_2 · 接受 · 校验：通过 · 音色：B-0yS3O9xOy · RIR：Room191-00091 · 背景：关闭
+  rev_1 → rev_2 · 接受 · 硬门禁通过 · 校验：通过 · 音色：B-0yS3O9xOy · RIR：Room191-00091 · 背景：关闭
 
   ```json
 {
@@ -7255,18 +7255,18 @@ GPU worker 共处理 12 次 TTS 和 11 次 Dots TTS Edit，全部成功；生成
 
 停止原因：Candidate rev_1 passes all deterministic hard gates: speaker_count 1 (target 1), gender composition [male] matches target [male], and duration ratio 1.0368 is within 0.85-1.15 and close to 1 (target 6.52s, candidate 6.76s). It is at least as good as the best history (same duration ratio 1.0368, higher SNR 37.1 vs 26.6 dB, closer to target SNR 35.4 dB, DNSMOS 2.39) with matching male/low-pitch/variable-volume profile. The only non-hard diagnostic failure is pause_gate trailing_silence_mismatch (0.77s vs target 0.0s), which is attributable to the matched RIR reverb tail (rt60 0.83 vs target 0.92, c50 3.60 vs target 0.87) rather than TTS speech; further edits would trade off reverb realism for a non-hard soft gate and prior revisions already showed the same failure, so further revision is not useful.
 
-## urgent2024-04 · 未达硬门槛 · 试听候选：rev_4 · 外部音色混音
+## urgent2024-04 · 未达硬门槛 · 试听候选：rev_4 · 外部音色混音 · 硬门禁未通过
 
 初版音色 whApt-7kXIM · 种子 45 · 初版 RIR RWCP_type1_rir_circle_ane_imp220.wav · 初版背景 noise-free-sound-0232.wav
 
 合成文本：Oh, dear me, what's this, what's this!
 
-[原音](media/replica/real-20261218-182535/v4-split/urgent2024-04/original.wav) | [初版干声](media/replica/real-20261218-182535/v4-split/urgent2024-04/dry.wav) | [初版混音](media/replica/real-20261218-182535/v4-split/urgent2024-04/baseline.wav) | [rev_4 · 外部音色干声](media/replica/real-20261218-182535/v4-split/urgent2024-04/rev_4_dry.wav) | [rev_4 · 外部音色混音](media/replica/real-20261218-182535/v4-split/urgent2024-04/rev_4.wav) | [rev_5 · 外部音色干声](media/replica/real-20261218-182535/v4-split/urgent2024-04/rev_5_dry.wav) | [rev_5 · 外部音色混音](media/replica/real-20261218-182535/v4-split/urgent2024-04/rev_5.wav) | [仅供试听](media/replica/real-20261218-182535/v4-split/urgent2024-04/selected.wav)
+[原音](media/replica/real-20261218-182535/v4-split/urgent2024-04/original.wav) | [初版干声](media/replica/real-20261218-182535/v4-split/urgent2024-04/dry.wav) | [初版混音](media/replica/real-20261218-182535/v4-split/urgent2024-04/baseline.wav) | [rev_4 · 外部音色干声 · 硬门禁未通过](media/replica/real-20261218-182535/v4-split/urgent2024-04/rev_4_dry.wav) | [rev_4 · 外部音色混音 · 硬门禁未通过](media/replica/real-20261218-182535/v4-split/urgent2024-04/rev_4.wav) | [rev_5 · 外部音色干声 · 硬门禁未通过](media/replica/real-20261218-182535/v4-split/urgent2024-04/rev_5_dry.wav) | [rev_5 · 外部音色混音 · 硬门禁未通过](media/replica/real-20261218-182535/v4-split/urgent2024-04/rev_5.wav) | [仅供试听](media/replica/real-20261218-182535/v4-split/urgent2024-04/selected.wav) | **rev_1 · 动作执行失败（无音频）**：action_error:ValueError:operations must preserve the original transcript word sequence; use reassign_to instead of dropping turns | **rev_2 · 动作执行失败（无音频）**：action_error:ValueError:operations must preserve the original transcript word sequence; use reassign_to instead of dropping turns | **rev_3 · 动作执行失败（无音频）**：action_error:ValueError:operations must preserve the original transcript word sequence; use reassign_to instead of dropping turns
 
 ### 实际配方与校验
 
 - 初版：clean，Scaper 设置 -0.549 dB；实测 SNR 与目标相差 1.402 dB。
-  起点 → baseline · 拒绝 · 校验：transcript_mismatch, hard_gate:duration_ratio_out_of_range · 音色：whApt-7kXIM · RIR：RWCP_type1_rir_circle_ane_imp220 · 背景：formless/noise-free-sound-0232
+  起点 → baseline · 拒绝 · 硬门禁未通过 · 校验：transcript_mismatch, hard_gate:duration_ratio_out_of_range · 音色：whApt-7kXIM · RIR：RWCP_type1_rir_circle_ane_imp220 · 背景：formless/noise-free-sound-0232
 
   ```json
 {
@@ -7963,7 +7963,7 @@ GPU worker 共处理 12 次 TTS 和 11 次 Dots TTS Edit，全部成功；生成
 }
   ```
 - rev_4：重排对白与停顿（说话人 1：7 词，0.5 倍速，停顿 0 秒，Dots 编辑 pause:4:ins:3），停顿软门禁未通过（leading_silence_mismatch, trailing_silence_mismatch, internal_silence_mismatch, max_internal_pause_mismatch），干声 9.05 秒，房间尾音 0.10 秒，成片时长为原音的 155.0%。设备 clean → clean，Scaper 设置 -0.549 dB（+0.000 dB）；实测 SNR 与目标的差距 — → 1.735 dB。
-  rev_3 → rev_4 · 拒绝 · 校验：hard_gate:duration_ratio_out_of_range · 音色：whApt-7kXIM · RIR：RWCP_type1_rir_circle_ane_imp220 · 背景：formless/noise-free-sound-0232
+  rev_3 → rev_4 · 拒绝 · 硬门禁未通过 · 校验：hard_gate:duration_ratio_out_of_range · 音色：whApt-7kXIM · RIR：RWCP_type1_rir_circle_ane_imp220 · 背景：formless/noise-free-sound-0232
 
   ```json
 {
@@ -8446,7 +8446,7 @@ GPU worker 共处理 12 次 TTS 和 11 次 Dots TTS Edit，全部成功；生成
 }
   ```
 - rev_5：重排对白与停顿（说话人 1：7 词，0.55 倍速，停顿 0 秒），停顿软门禁通过，干声 5.24 秒，房间尾音 0.10 秒，成片时长为原音的 90.5%。设备 clean → clean，Scaper 设置 -0.549 dB（+0.000 dB）；实测 SNR 与目标的差距 1.735 → 1.734 dB。
-  rev_4 → rev_5 · 拒绝 · 校验：transcript_mismatch, hard_gate:speaker_count_mismatch, hard_gate:missing_gender · 音色：whApt-7kXIM · RIR：RWCP_type1_rir_circle_ane_imp220 · 背景：formless/noise-free-sound-0232
+  rev_4 → rev_5 · 拒绝 · 硬门禁未通过 · 校验：transcript_mismatch, hard_gate:speaker_count_mismatch, hard_gate:missing_gender · 音色：whApt-7kXIM · RIR：RWCP_type1_rir_circle_ane_imp220 · 背景：formless/noise-free-sound-0232
 
   ```json
 {
